@@ -23,7 +23,6 @@ html, body {
   font-family: 'Rajdhani', sans-serif;
 }
 
-/* Scanline overlay */
 body::after {
   content: '';
   position: fixed;
@@ -39,7 +38,6 @@ body::after {
   z-index: 9999;
 }
 
-/* Fog drift animation */
 @keyframes drift1 {
   0% { transform: translateX(-100%) translateY(0); }
   100% { transform: translateX(100vw) translateY(-20px); }
@@ -53,7 +51,6 @@ body::after {
   100% { transform: translateX(100vw) translateY(15px); }
 }
 
-/* Neon flicker */
 @keyframes flicker {
   0%, 100% { opacity: 1; }
   42% { opacity: 1; }
@@ -64,25 +61,21 @@ body::after {
   87% { opacity: 1; }
 }
 
-/* Pulse dot */
 @keyframes pulseDot {
   0%, 100% { transform: scale(1); box-shadow: 0 0 4px #39ff14; }
   50% { transform: scale(1.4); box-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; }
 }
 
-/* Spinning conic gradient ring for avatar */
 @keyframes spinRing {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-/* Red flash for countdown */
 @keyframes redFlash {
   0%, 100% { color: #ff3333; text-shadow: 0 0 8px #ff3333; }
   50% { color: #ff8888; text-shadow: 0 0 4px #ff3333; }
 }
 
-/* Spinner for matchmaking */
 @keyframes spinnerRing {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -98,22 +91,8 @@ body::after {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.flicker-text {
-  animation: flicker 4s infinite;
-}
-
-.pulse-dot {
-  animation: pulseDot 2s infinite;
-}
-
-.spin-ring {
-  animation: spinRing 3s linear infinite;
-}
-
-.spinner {
-  animation: spinnerRing 0.8s linear infinite;
-}
-
-.red-flash {
-  animation: redFlash 1s infinite;
-}
+.flicker-text { animation: flicker 4s infinite; }
+.pulse-dot { animation: pulseDot 2s infinite; }
+.spin-ring { animation: spinRing 3s linear infinite; }
+.spinner { animation: spinnerRing 0.8s linear infinite; }
+.red-flash { animation: redFlash 1s infinite; }
