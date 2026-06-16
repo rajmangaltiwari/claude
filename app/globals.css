@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --amber: #f5a623;
+  --blue: #00d4ff;
+  --green: #39ff14;
+  --bg: #0a0a0f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.05) 2px,
+    rgba(0, 0, 0, 0.05) 4px
+  );
+  z-index: 9999;
+}
+
+/* Fog drift animation */
+@keyframes drift1 {
+  0% { transform: translateX(-100%) translateY(0); }
+  100% { transform: translateX(100vw) translateY(-20px); }
+}
+@keyframes drift2 {
+  0% { transform: translateX(-80%) translateY(10px); }
+  100% { transform: translateX(100vw) translateY(-10px); }
+}
+@keyframes drift3 {
+  0% { transform: translateX(-120%) translateY(-5px); }
+  100% { transform: translateX(100vw) translateY(15px); }
+}
+
+/* Neon flicker */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  42% { opacity: 1; }
+  43% { opacity: 0.85; }
+  44% { opacity: 1; }
+  85% { opacity: 1; }
+  86% { opacity: 0.88; }
+  87% { opacity: 1; }
+}
+
+/* Pulse dot */
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 4px #39ff14; }
+  50% { transform: scale(1.4); box-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; }
+}
+
+/* Spinning conic gradient ring for avatar */
+@keyframes spinRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Red flash for countdown */
+@keyframes redFlash {
+  0%, 100% { color: #ff3333; text-shadow: 0 0 8px #ff3333; }
+  50% { color: #ff8888; text-shadow: 0 0 4px #ff3333; }
+}
+
+/* Spinner for matchmaking */
+@keyframes spinnerRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orbitron { font-family: 'Orbitron', sans-serif; }
+.rajdhani { font-family: 'Rajdhani', sans-serif; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.flicker-text {
+  animation: flicker 4s infinite;
+}
+
+.pulse-dot {
+  animation: pulseDot 2s infinite;
+}
+
+.spin-ring {
+  animation: spinRing 3s linear infinite;
+}
+
+.spinner {
+  animation: spinnerRing 0.8s linear infinite;
+}
+
+.red-flash {
+  animation: redFlash 1s infinite;
+}
