@@ -1,13 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --amber: #f5a623;
-  --blue: #00d4ff;
-  --green: #39ff14;
-  --bg: #0a0a0f;
-}
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
@@ -22,77 +15,70 @@ body::after {
   content: '';
   position: fixed; inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.03) 3px, rgba(0,0,0,0.03) 4px);
   z-index: 9999;
 }
 
-@keyframes drift1 {
-  0%   { transform: translateX(-20%) translateY(0); }
-  100% { transform: translateX(110%) translateY(-20px); }
-}
-@keyframes drift2 {
-  0%   { transform: translateX(-30%) translateY(10px); }
-  100% { transform: translateX(110%) translateY(-10px); }
-}
-@keyframes drift3 {
-  0%   { transform: translateX(-40%) translateY(-5px); }
-  100% { transform: translateX(110%) translateY(15px); }
-}
+@keyframes drift1 { 0% { transform:translateX(-20%) } 100% { transform:translateX(110%) } }
+@keyframes drift2 { 0% { transform:translateX(-30%) translateY(10px) } 100% { transform:translateX(110%) translateY(-10px) } }
+@keyframes drift3 { 0% { transform:translateX(-40%) } 100% { transform:translateX(110%) translateY(15px) } }
+
 @keyframes flicker {
-  0%,44%,46%,100% { opacity:1; }
-  45% { opacity:0.82; }
-  87% { opacity:0.9; }
+  0%,42%,44%,86%,88%,100% { opacity:1 }
+  43% { opacity:0.78 }
+  87% { opacity:0.88 }
 }
 @keyframes pulseDot {
-  0%,100% { box-shadow: 0 0 0 0 #39ff1466; }
-  50%      { box-shadow: 0 0 0 5px #39ff1400; }
+  0%,100% { box-shadow: 0 0 0 0 rgba(57,255,20,0.6) }
+  60%      { box-shadow: 0 0 0 6px rgba(57,255,20,0) }
 }
 @keyframes spinRing {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes redFlash {
-  0%,100% { color:#ff3333; text-shadow: 0 0 10px #ff3333; }
-  50%     { color:#ff7777; text-shadow: 0 0 4px #ff3333; }
+  from { transform:rotate(0deg) } to { transform:rotate(360deg) }
 }
 @keyframes spinnerAnim {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from { transform:rotate(0deg) } to { transform:rotate(360deg) }
 }
-@keyframes heroFloat {
-  0%,100% { transform: translateY(0); }
-  50%     { transform: translateY(-6px); }
+@keyframes redFlash {
+  0%,100% { color:#ff3333; text-shadow:0 0 10px #ff333388 }
+  50%     { color:#ff7777; }
 }
-@keyframes readyPulse {
-  0%,100% { box-shadow: 0 0 6px #00d4ff55; }
-  50%     { box-shadow: 0 0 18px #00d4ffaa; }
+@keyframes heroBreath {
+  0%,100% { transform: translateY(0px) scaleX(1) }
+  50%     { transform: translateY(-5px) scaleX(0.99) }
+}
+@keyframes readyGlow {
+  0%,100% { box-shadow:0 0 8px #00d4ff44 }
+  50%     { box-shadow:0 0 20px #00d4ff99, 0 0 40px #00d4ff33 }
+}
+@keyframes cardShine {
+  0% { transform:translateX(-100%) rotate(25deg) }
+  100% { transform:translateX(300%) rotate(25deg) }
 }
 
-.orbitron  { font-family: 'Orbitron', sans-serif; }
-.rajdhani  { font-family: 'Rajdhani', sans-serif; }
+.orbitron  { font-family:'Orbitron',sans-serif; }
+.rajdhani  { font-family:'Rajdhani',sans-serif; }
 
 .glass {
-  background: rgba(255,255,255,0.03);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.08);
 }
 .glass-strong {
-  background: rgba(255,255,255,0.055);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.12);
 }
 
-.flicker-text  { animation: flicker 4s infinite; }
-.pulse-dot     { animation: pulseDot 1.6s infinite; }
-.spin-ring     { animation: spinRing 2.5s linear infinite; }
-.spinner-anim  { animation: spinnerAnim 0.75s linear infinite; }
-.red-flash     { animation: redFlash 0.9s infinite; }
-.hero-float    { animation: heroFloat 3s ease-in-out infinite; }
-.ready-pulse   { animation: readyPulse 2s infinite; }
+.flicker-text { animation:flicker 4s infinite; }
+.pulse-dot    { animation:pulseDot 1.8s infinite; }
+.spin-ring    { animation:spinRing 2.5s linear infinite; }
+.spinner-anim { animation:spinnerAnim 0.75s linear infinite; }
+.red-flash    { animation:redFlash 0.9s infinite; }
+.hero-breath  { animation:heroBreath 3.5s ease-in-out infinite; }
+.ready-glow   { animation:readyGlow 2s infinite; }
 
-/* scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(245,166,35,0.3); border-radius: 2px; }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(245,166,35,0.25); border-radius:2px; }
